@@ -1,0 +1,179 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Main Background */
+.create-user-container {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+
+    background:
+        linear-gradient(rgba(10, 25, 47, 0.78),
+                        rgba(15, 35, 65, 0.82)),
+        url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Form Card */
+.create-user-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: cardEntry 0.7s ease;
+}
+
+/* Top Decoration */
+.create-user-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1, #0ea5e9);
+}
+
+/* Card Animation */
+@keyframes cardEntry {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main Icon */
+.form-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: white;
+    font-size: 38px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Heading */
+.form-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.form-header h2 {
+    color: #172554;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.form-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Input Fields */
+.form-group input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #1e293b;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #0ea5e9;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.13);
+    transform: translateY(-2px);
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* Register Button */
+.register-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #0284c7, #4338ca);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+}
+
+/* Footer */
+.form-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+    .create-user-card {
+        padding: 30px 22px;
+    }
+
+    .form-header h2 {
+        font-size: 23px;
+    }
+
+    .create-user-container {
+        background-attachment: scroll;
+    }
+}

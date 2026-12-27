@@ -1,0 +1,158 @@
+
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'updateuser.css' %}?v=5">
+
+<div class="update-page">
+
+    <div class="bg-symbol symbol-one">✦</div>
+    <div class="bg-symbol symbol-two">✧</div>
+    <div class="bg-symbol symbol-three">◇</div>
+    <div class="bg-symbol symbol-four">✺</div>
+
+    <div class="update-card">
+
+        <!-- HEADER -->
+        <div class="update-header">
+
+            <div class="header-icon">♙</div>
+
+            <span class="small-heading">USER MANAGEMENT SYSTEM</span>
+
+            <h1>Update User Details</h1>
+
+            <p>✧ Manage, Edit & Maintain User Information ✧</p>
+
+        </div>
+
+        <!-- SEARCH SECTION -->
+        <div class="section-title">
+            <span>01</span>
+            <div>
+                <h3>Find User</h3>
+                <p>Search user by username</p>
+            </div>
+        </div>
+
+        <form method="GET"
+              action="{% url 'showuserforupdatepage' %}">
+
+            <div class="form-group">
+
+                <label>♙ &nbsp; Enter Username</label>
+
+                <div class="input-box">
+                    <span class="input-icon">⌕</span>
+
+                    <input type="text"
+                           name="uname"
+                           value="{{ userdb.username|default:'' }}"
+                           placeholder="Enter username here"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="show-user-btn">
+                <span>⌕</span>
+                Show User Details
+                <span class="arrow">→</span>
+            </button>
+
+        </form>
+
+        {% if userdb %}
+
+        <div class="form-divider">
+            <span>✧ USER INFORMATION ✧</span>
+        </div>
+
+        <!-- UPDATE SECTION -->
+        <div class="section-title">
+            <span>02</span>
+            <div>
+                <h3>Edit Information</h3>
+                <p>Update registered user details</p>
+            </div>
+        </div>
+
+        <form method="POST" action="{% url 'updateuser' %}">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>♙ &nbsp; Username</label>
+
+                <div class="input-box">
+                    <span class="input-icon">♙</span>
+
+                    <input type="text"
+                           name="uname"
+                           value="{{ userdb.username }}"
+                           readonly>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>🔐 &nbsp; Password</label>
+
+                <div class="input-box">
+                    <span class="input-icon">✧</span>
+
+                    <input type="text"
+                           name="passwd"
+                           value="{{ userdb.password }}"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>📱 &nbsp; Mobile Number</label>
+
+                <div class="input-box">
+                    <span class="input-icon">☎</span>
+
+                    <input type="tel"
+                           name="mobileno"
+                           value="{{ userdb.mobileno }}"
+                           pattern="[0-9]{10}"
+                           maxlength="10"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="update-btn">
+                ✦ &nbsp; Save Updated Details
+                <span>→</span>
+            </button>
+
+        </form>
+
+        {% endif %}
+
+        <!-- FOOTER -->
+        <div class="back-link">
+            <a href="{% url 'getshwalluser' %}">
+                ← &nbsp; Back to User Dashboard
+            </a>
+        </div>
+
+        <div class="card-footer">
+            <span>✦</span> SECURE USER MANAGEMENT
+            <span>✦</span>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

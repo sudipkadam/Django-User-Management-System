@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management System</title>
+
+    {% load static %}
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="{% url 'getshwalluser' %}" class="logo">
+        User Management <span>System</span>
+    </a>
+
+    <ul>
+        <li>
+            <a href="{% url 'getshwalluser' %}" class="logo">
+                Show All Users
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'getadduserpage' %}" class="signup-btn">
+                Create User
+            </a>
+        </li>
+    </ul>
+
+</nav>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

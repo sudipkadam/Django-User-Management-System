@@ -1,0 +1,179 @@
+
+/* ==========================================
+   USER MANAGEMENT SYSTEM - PROFESSIONAL NAVBAR
+   ========================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Universal CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+}
+
+/* Main Navbar */
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+.navbar .logo {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.navbar .logo span {
+    color: #38bdf8;
+}
+
+.navbar .logo:hover {
+    transform: scale(1.04);
+}
+
+/* Navigation Menu */
+.navbar ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 12px;
+}
+
+.navbar ul li {
+    position: relative;
+}
+
+/* Navigation Links */
+.navbar ul li a {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Link Hover */
+.navbar ul li a:hover {
+    color: #ffffff;
+    background: #0ea5e9;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+}
+
+/* Active Link */
+.navbar ul li a.active {
+    background: #0ea5e9;
+    color: #ffffff;
+}
+
+/* Create User Button */
+.navbar ul li .signup-btn {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+}
+
+.navbar ul li .signup-btn:hover {
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    box-shadow: 0 6px 18px rgba(14, 165, 233, 0.4);
+}
+
+/* Login Button */
+.navbar ul li .login-btn {
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    border-radius: 30px;
+    padding: 11px 23px;
+}
+
+.navbar ul li .login-btn:hover {
+    background: #38bdf8;
+    color: #141e30;
+}
+
+/* Navbar Bottom Line */
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #38bdf8, #2563eb, #38bdf8);
+}
+
+/* Smooth Transition */
+.navbar,
+.navbar a {
+    transition: all 0.3s ease;
+}
+
+/* Tablet Responsive */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 18px 15px;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .navbar ul li a {
+        font-size: 13px;
+        padding: 10px 13px;
+    }
+
+    .navbar .logo {
+        font-size: 23px;
+    }
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 480px) {
+    .navbar {
+        padding: 15px 10px;
+    }
+
+    .navbar ul {
+        gap: 4px;
+    }
+
+    .navbar ul li a {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .navbar .logo {
+        font-size: 21px;
+    }
+}
